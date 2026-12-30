@@ -126,3 +126,20 @@ def test_parquet_round_trip(tmp_path: Path) -> None:
     assert reloaded["petal_area_cm2"].sum() == pytest.approx(
         enriched["petal_area_cm2"].sum()
     )
+
+
+def test_cli_generates_figures_by_default(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from iris_pipeline.main import main
+
+    monkeypatch.setattr(
+        "sys.argv",
+        ["iris-pipeline", "--output-dir", str(tmp_path)],
+    )
+    main()
+
+    assert (tmp_path / "iris_enriched.parquet").is_file()
+    assert (tmp_path / "pipeline_report.json").is_file()
+    assert (tmp_path / "figures" / "pandas-architecture.png").is_file()
+    assert (tmp_path / "figures" / "iris-petal-analysis.png").is_file()

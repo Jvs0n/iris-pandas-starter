@@ -16,6 +16,6 @@ Companion Python sample repository for the technical starter's guide *Introducti
 
 ```bash
 uv sync
-uv run pytest
-uv run iris-pipeline --output-dir outputs
+uv run pytest -v
+uv run iris-pipeline --output-dir outputs --run-benchmark
 ```

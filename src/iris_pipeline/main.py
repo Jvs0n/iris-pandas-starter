@@ -51,7 +51,7 @@ def parse_args() -> argparse.Namespace:
         "--figures-dir",
         type=Path,
         default=None,
-        help="Optional directory to write matplotlib figures (PNG).",
+        help="Directory for PNG figures (defaults to <output-dir>/figures).",
     )
     parser.add_argument(
         "--run-benchmark",
@@ -95,20 +95,23 @@ def main() -> None:
         "correlation_matrix": corr_matrix.to_dict(),
     }
 
-    if args.figures_dir is not None:
-        plot_pandas_architecture(args.figures_dir / "pandas-architecture.png")
-        plot_petal_scatter_and_area(
-            processed_df, args.figures_dir / "iris-petal-analysis.png"
-        )
+    figures_dir = (
+        args.figures_dir
+        if args.figures_dir is not None
+        else args.output_dir / "figures"
+    )
+    plot_pandas_architecture(figures_dir / "pandas-architecture.png")
+    plot_petal_scatter_and_area(
+        processed_df, figures_dir / "iris-petal-analysis.png"
+    )
 
     if args.run_benchmark:
         bench_df = run_vectorization_benchmark(processed_df, repeat_factor=1000, runs=3)
         bench_df.to_csv(args.output_dir / "vectorization_benchmark.csv", index=False)
         report["vectorization_benchmark"] = bench_df.to_dict(orient="records")
-        if args.figures_dir is not None:
-            plot_vectorization_benchmark(
-                bench_df, args.figures_dir / "pandas-vectorization-benchmark.png"
-            )
+        plot_vectorization_benchmark(
+            bench_df, figures_dir / "pandas-vectorization-benchmark.png"
+        )
 
     (args.output_dir / "pipeline_report.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"

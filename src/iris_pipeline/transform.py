@@ -21,7 +21,7 @@ def audit_quality(df: pd.DataFrame) -> dict[str, object]:
     }
 
 
-def clean_iris(df: pd.DataFrame, *, deduplicate: bool = True) -> pd.DataFrame:
+def clean_iris(df: pd.DataFrame, deduplicate: bool = True) -> pd.DataFrame:
     """Clean raw Iris observations using idiomatic, side-effect-free pandas operations.
 
     Steps:
@@ -48,18 +48,20 @@ def clean_iris(df: pd.DataFrame, *, deduplicate: bool = True) -> pd.DataFrame:
 
 def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     """Add vectorized morphological features and categorical petal-size tiers."""
+    sepal_area = (df["sepal_length_cm"] * df["sepal_width_cm"]).round(3)
+    petal_area = (df["petal_length_cm"] * df["petal_width_cm"]).round(3)
+    aspect_ratio = (df["petal_length_cm"] / df["petal_width_cm"]).round(3)
+    size_tier = pd.cut(
+        petal_area,
+        bins=[0.0, 2.0, 8.0, float("inf")],
+        labels=["small", "medium", "large"],
+        right=True,
+    )
     return df.assign(
-        sepal_area_cm2=lambda d: (d["sepal_length_cm"] * d["sepal_width_cm"]).round(3),
-        petal_area_cm2=lambda d: (d["petal_length_cm"] * d["petal_width_cm"]).round(3),
-        petal_aspect_ratio=lambda d: (
-            d["petal_length_cm"] / d["petal_width_cm"]
-        ).round(3),
-        petal_size_tier=lambda d: pd.cut(
-            d["petal_area_cm2"],
-            bins=[0.0, 2.0, 8.0, float("inf")],
-            labels=["small", "medium", "large"],
-            right=True,
-        ),
+        sepal_area_cm2=sepal_area,
+        petal_area_cm2=petal_area,
+        petal_aspect_ratio=aspect_ratio,
+        petal_size_tier=size_tier,
     )
 
 
