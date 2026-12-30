@@ -1,0 +1,4 @@
+method,rows,best_ms,median_ms,slowdown_vs_vectorized
+iterrows() loop,149000,1416.576,1430.103,20236.8
+apply(axis=1),149000,443.797,444.932,6340.0
+Vectorized arithmetic,149000,0.07,0.083,1.0

@@ -1,0 +1,30 @@
+[project]
+name = "iris-pandas-starter"
+version = "0.1.0"
+description = "Companion pandas data processing pipeline on the UCI Iris dataset for the SY2627 5EHIF Starter's Guide."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.9",
+    "pandas>=3.0",
+    "pyarrow>=18.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "scikit-learn>=1.5",
+]
+
+[project.scripts]
+iris-pipeline = "iris_pipeline.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iris_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
