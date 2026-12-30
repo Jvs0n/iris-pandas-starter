@@ -7,7 +7,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
-
 from iris_pipeline.benchmark import (
     compute_petal_area_apply,
     compute_petal_area_iterrows,
